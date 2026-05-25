@@ -1,0 +1,26 @@
+Options -Indexes
+
+# Prevent directory listing
+<IfModule mod_autoindex.c>
+    Options -Indexes
+</IfModule>
+
+# Block direct browser access to config and helper files
+<FilesMatch "^(database|config)\.php$">
+    Require all denied
+</FilesMatch>
+
+# CORS is handled entirely by PHP (response_helper.php).
+# Do NOT add Access-Control headers here — duplicate headers break preflight.
+
+# PHP upload/execution limits
+<IfModule mod_php.c>
+    php_value upload_max_filesize 20M
+    php_value post_max_size 25M
+    php_value max_execution_time 60
+</IfModule>
+<IfModule mod_php8.c>
+    php_value upload_max_filesize 20M
+    php_value post_max_size 25M
+    php_value max_execution_time 60
+</IfModule>

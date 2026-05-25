@@ -1,0 +1,20 @@
+# Dependencies
+frontend/node_modules/
+
+# Production credentials — copy database.example.php → database.php and fill in values
+backend/config/database.php
+
+# Uploaded files
+backend/uploads/
+
+# Build output
+frontend/dist/
+frontend/build/
+
+# Environment / IDE
+.env
+.env.local
+.DS_Store
+Thumbs.db
+.vscode/
+*.log
